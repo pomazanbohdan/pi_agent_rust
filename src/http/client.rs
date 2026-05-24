@@ -76,9 +76,11 @@ pub struct Client {
 impl Client {
     #[must_use]
     pub fn new() -> Self {
+        // Use WebPKI roots for cross-platform compatibility (fixes Windows TLS issues)
+        // Native roots can fail on Windows due to rustls-native-certs limitations
         let tls = TlsConnectorBuilder::new()
-            .with_native_roots()
-            .and_then(|builder| builder.alpn_protocols(vec![b"http/1.1".to_vec()]).build())
+            .with_webpki_roots()
+            .build()
             .map_err(|e| e.to_string());
 
         let user_agent = std::env::var(ANTIGRAVITY_VERSION_ENV).map_or_else(

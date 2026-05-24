@@ -835,7 +835,7 @@ const PROVIDER_DEFAULT_MODELS: &[(&str, &str)] = &[
     ("zai", "glm-4.7"),
     ("zai-coding-plan", "glm-4.7"),
     ("zhipuai-coding-plan", "glm-4.7"),
-    ("mistral", "devstral-medium-latest"),
+    ("mistral", "mistral-medium-latest"),
     ("minimax", "MiniMax-M2.7"),
     ("minimax-cn", "MiniMax-M2.7"),
     ("minimax-coding-plan", "MiniMax-M2.7"),
